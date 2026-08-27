@@ -5,6 +5,12 @@
     font-family: sans-serif;
 }
 
+ul, ol {
+    width: fit-content;
+    margin: 0 auto;
+    text-align: left;
+}
+
 #Navbar {
     display: flex;
     border-bottom: 2px solid black;
