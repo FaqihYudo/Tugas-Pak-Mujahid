@@ -1,0 +1,487 @@
+/* 
+=========================================================
+FONT & VARIABEL DASAR
+========================================================= 
+*/
+
+/* Mengambil font 'Outfit' dari Google Fonts supaya tulisan tidak kaku */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+/* :root adalah pemilih untuk elemen paling atas di HTML (biasanya tag <html>).
+   Di sini kita mendefinisikan "Variabel CSS" supaya warna gampang diubah. */
+:root {
+    --bg-color: #0f172a; /* Warna latar belakang utama (gelap) */
+    --card-bg: rgba(30, 41, 59, 0.7); /* Warna latar belakang kotak (semi-transparan) */
+    --card-border: rgba(255, 255, 255, 0.1); /* Warna garis pinggir kotak (putih transparan) */
+    --text-primary: #f8fafc; /* Warna teks utama (putih terang) */
+    --text-secondary: #94a3b8; /* Warna teks sekunder (abu-abu terang) */
+    --accent-gradient: linear-gradient(135deg, #f97316, #eab308); /* Warna gradasi oranye ke kuning */
+    --accent-color: #f97316; /* Warna aksen solid (oranye) */
+}
+
+/* 
+=========================================================
+PENGATURAN UMUM (BODY)
+========================================================= 
+*/
+
+/* 'body' mengatur seluruh tampilan dasar halaman web */
+body {
+    margin: 0; /* Menghilangkan jarak bawaan browser di luar layar */
+    padding: 0; /* Menghilangkan jarak bawaan browser di dalam layar */
+    font-family: 'Outfit', sans-serif; /* Menggunakan font yang sudah di-import tadi */
+    background-color: var(--bg-color); /* Memakai variabel warna latar belakang */
+    
+    /* Menambahkan hiasan cahaya gradien berbentuk lingkaran di latar belakang */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(249, 115, 22, 0.15), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(234, 179, 8, 0.15), transparent 25%);
+    background-attachment: fixed; /* Membuat latar belakang diam saat di-scroll */
+    
+    color: var(--text-primary); /* Memakai warna teks putih */
+    line-height: 1.6; /* Mengatur jarak vertikal antar baris tulisan supaya lega */
+}
+
+/* 
+=========================================================
+KELAS UTILITAS (BISA DIPAKAI BERKALI-KALI)
+========================================================= 
+*/
+
+/* '.glass-card' adalah kelas buatan kita untuk efek kotak kaca (Glassmorphism) */
+.glass-card {
+    background: var(--card-bg); /* Memakai warna latar transparan */
+    backdrop-filter: blur(12px); /* MENGHASILKAN EFEK KACA BURAM (BLUR) di belakang elemen */
+    -webkit-backdrop-filter: blur(12px); /* Sama seperti di atas, khusus untuk browser Safari */
+    border: 1px solid var(--card-border); /* Memberi garis pinggir tipis */
+    border-radius: 24px; /* Membuat sudut kotak melengkung (tidak lancip) */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); /* Memberi efek bayangan agar kotak terlihat timbul */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Membuat efek saat di-hover jadi mulus */
+}
+
+/* ':hover' artinya "Apa yang terjadi saat kursor mouse berada di atas elemen ini?" */
+.glass-card:hover {
+    transform: translateY(-5px); /* Menggeser kotak naik ke atas sejauh 5 pixel */
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4); /* Memperbesar bayangan agar terlihat makin timbul */
+    border-color: rgba(255, 255, 255, 0.2); /* Menerangkan garis pinggir saat kursor menyentuh */
+}
+
+/* 
+=========================================================
+NAVIGASI (NAVBAR)
+========================================================= 
+*/
+
+/* '.Navbar' mengatur menu navigasi di atas */
+.Navbar {
+    position: sticky; /* Membuat navbar menempel saat di-scroll ke bawah */
+    top: 0; /* Menempel di jarak 0 dari atas layar */
+    z-index: 100; /* Memastikan navbar selalu tampil di paling depan (tidak tertutup kotak lain) */
+    padding: 15px 0; /* Memberi jarak ke dalam (atas-bawah 15px, kiri-kanan 0) */
+    background: rgba(15, 23, 42, 0.8); /* Warna latar sedikit transparan */
+    backdrop-filter: blur(10px); /* Efek kaca untuk navbar */
+    border-bottom: 1px solid var(--card-border); /* Garis batas bawah navbar */
+}
+
+/* '.Navbar ul' mengatur bungkus daftar link navigasi */
+.Navbar ul {
+    display: flex; /* Menyusun isi (li) ke samping alih-alih ke bawah */
+    justify-content: center; /* Memposisikan susunan ke tengah layar */
+    gap: 30px; /* Memberi jarak antar menu navigasi */
+    list-style: none; /* Menghilangkan titik (bullet) bawaan dari 'ul' */
+    margin: 0;
+    padding: 0;
+}
+
+/* '.Navbar a' mengatur tautan (teks) yang bisa diklik di dalam navbar */
+.Navbar a {
+    color: var(--text-primary);
+    text-decoration: none; /* Menghilangkan garis bawah pada link */
+    font-weight: 600; /* Menebalkan teks (semi-bold) */
+    font-size: 1.1rem;
+    padding: 8px 20px;
+    border-radius: 12px;
+    transition: all 0.3s ease; /* Perubahan warna dibuat mulus 0.3 detik */
+}
+
+/* Efek saat link navigasi di-hover ATAU saat sedang aktif (halaman saat ini) */
+.Navbar a:hover, .Navbar a.active {
+    background: var(--accent-gradient); /* Warna latar jadi oranye gradien */
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4); /* Efek cahaya (glow) */
+}
+
+/* 
+=========================================================
+BAGIAN HEADER (HERO SECTION / PROFIL ATAS)
+========================================================= 
+*/
+
+/* '.hero' adalah bungkus untuk bagian paling atas halaman Profil (Judul & Foto) */
+.hero {
+    padding: 40px 20px;
+    display: flex; /* Mengatur isi ke bawah menggunakan flex-direction */
+    flex-direction: column; /* Mengubah arah deretan flex menjadi ke bawah (kolom) */
+    align-items: center; /* Memposisikan foto dan kotak profil ke tengah */
+    animation: fadeIn 1s ease-out; /* Memanggil animasi kemunculan awal */
+}
+
+/* '.page-title' untuk tulisan judul besar seperti "PROFIL" atau "LIST WAIFU" */
+.page-title {
+    font-size: 3rem; /* Ukuran sangat besar */
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    background: var(--accent-gradient); /* Memberi warna gradasi ke teks */
+    -webkit-background-clip: text; /* Menjadikan warna latar gradasi tadi menyatu ke dalam teks */
+    -webkit-text-fill-color: transparent; /* Membuat warna teks asli jadi tembus pandang */
+    letter-spacing: 2px; /* Jarak antar huruf */
+}
+
+/* '.BorderBox' mengatur lebar dan tengahnya kotak profil utama */
+.BorderBox {
+    max-width: 600px; /* Lebar maksimal 600 pixel supaya tidak terlalu melebar di layar PC */
+    width: 100%; /* Mengikuti lebar layar kalau dibuka di HP */
+    box-sizing: border-box; /* Agar hitungan lebar sudah termasuk 'padding' */
+    padding: 40px;
+    text-align: center; /* Menengahkan teks di dalamnya */
+}
+
+/* '.Gambar' mengatur foto profil bulat */
+.Gambar {
+    height: 200px;
+    width: 200px;
+    object-fit: cover; /* Memastikan foto tidak gepeng walau ukurannya dipaksa kotak/bulat */
+    border-radius: 50%; /* Rumus sakti membuat kotak menjadi lingkaran sempurna */
+    margin: 0 auto 20px; /* Menengahkan gambar (auto di kiri-kanan) */
+    border: 4px solid transparent;
+    
+    /* Trik membuat garis pinggir (border) berbentuk gradasi */
+    background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, var(--accent-gradient) border-box;
+    box-shadow: 0 10px 25px rgba(249, 115, 22, 0.2); /* Efek glow oranye */
+    transition: transform 0.5s ease;
+}
+
+/* Efek kursor di atas foto profil */
+.Gambar:hover {
+    transform: scale(1.05) rotate(5deg); /* Membesarkan 5% dan memutar foto sedikit sebanyak 5 derajat */
+}
+
+/* Pengaturan teks-teks kecil di dalam Profil */
+.name {
+    font-size: 2rem;
+    margin: 0 0 10px 0;
+    color: #fff;
+}
+
+.school, .major {
+    font-size: 1.2rem;
+    color: var(--text-secondary); /* Pakai warna abu-abu terang */
+    margin: 5px 0;
+    font-weight: 400;
+}
+
+/* Kotak kecil yang menampung info nomor HP dan email */
+.contact-info {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2); /* Memberi latar belakang hitam transparan tipis */
+    border-radius: 12px;
+    font-size: 0.95rem;
+}
+
+.contact-info p {
+    margin: 0;
+}
+
+.dream {
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.fav-web {
+    margin-top: 10px;
+    font-weight: 400;
+}
+
+/* '.linkweb' mengatur tombol "HEREE!!!" */
+.linkweb {
+    color: #fff;
+    text-decoration: none;
+    background: var(--accent-gradient);
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block; /* Supaya padding bisa berfungsi baik pada link/teks */
+}
+
+.linkweb:hover {
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.5);
+    transform: translateY(-2px); /* Tombol seakan terangkat kalau disentuh */
+}
+
+/* 
+=========================================================
+KONTEN UTAMA (TENTANG, PENDIDIKAN, SKILL)
+========================================================= 
+*/
+
+/* '.content-wrapper' membungkus seluruh elemen di bawah hero agar berada di tengah layar */
+.content-wrapper {
+    max-width: 1000px; /* Batas lebar konten */
+    margin: 0 auto; /* Menengahkan bungkusnya secara otomatis */
+    padding: 0 20px 60px;
+}
+
+/* '.section-title' judul-judul tiap bagian (contoh: 💡 PROFIL SINGKAT) */
+.section-title {
+    font-size: 1.5rem;
+    color: var(--accent-color); /* Warna oranye */
+    margin-top: 0;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center; /* Menyejajarkan teks dan emoji/icon secara vertikal */
+    gap: 10px;
+    border-bottom: 1px solid var(--card-border); /* Garis bawah transparan tipis */
+    padding-bottom: 10px;
+}
+
+/* Pengaturan paragraf profil singkat */
+.about {
+    padding: 30px;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.about p {
+    margin: 0;
+    font-weight: 300;
+    font-size: 1.1rem;
+}
+
+/* '.details-grid' menggunakan Grid untuk menjajarkan kotak Pendidikan, Keterampilan, dll */
+.details-grid {
+    display: grid; /* Mengubah div menjadi grid system (kolom & baris otomatis) */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Mengisi layar dengan kolom yg ukurannya min 300px, selebihnya sisa layar (1fr) */
+    gap: 30px; /* Jarak antar kotak sebesar 30px */
+}
+
+.details-grid > div {
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Kelas untuk kotak yang kita ingin panjangkan full layar walau memakai grid */
+.full-width {
+    grid-column: 1 / -1; /* Mengisi grid dari kolom pertama sampai kolom terakhir */
+}
+
+/* PENGATURAN LIST (ul, ol, li) */
+ul, ol {
+    padding-left: 20px;
+    margin: 0;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+li:last-child {
+    margin-bottom: 0; /* Menghilangkan margin pada list paling akhir */
+}
+
+/* '.timeline' mengatur riwayat pendidikan supaya kelihatan seperti baris waktu yang elegan */
+.timeline li {
+    display: flex;
+    justify-content: space-between; /* Teks nama sekolah di kiri, teks tahun di kanan (terpisah spasi) */
+    align-items: center;
+    border-left: 2px solid var(--accent-color); /* Garis vertikal oranye di sebelah kiri list */
+    padding-left: 15px; /* Jarak teks dengan garis vertikal */
+    margin-left: -20px;
+    margin-bottom: 20px;
+}
+
+/* Tahun pendidikan ditaruh di dalam tag span */
+.timeline span {
+    font-size: 0.85rem;
+    background: rgba(249, 115, 22, 0.2); /* Latar belakang oranye tipis */
+    color: var(--accent-color);
+    padding: 4px 10px;
+    border-radius: 20px; /* Membuat bentuk kapsul */
+    white-space: nowrap; /* Mencegah tulisan tahun kepotong turun baris */
+}
+
+.skill-level {
+    font-weight: 600;
+    color: #fff;
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+}
+
+/* 
+=========================================================
+GRID UNTUK PORTOFOLIO / PROYEK
+========================================================= 
+*/
+
+/* Mirip dengan details-grid di atas, membagi proyek berjejer sejajar ke samping */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: rgba(0, 0, 0, 0.2); /* Hitam transparan (lebih gelap dari kaca) */
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--accent-color); /* Berubah garis pinggir jadi oranye */
+}
+
+.project-card h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.project-card p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* 
+=========================================================
+GRID KHUSUS HALAMAN WAIFU (WAIFU-GRID)
+========================================================= 
+*/
+
+/* '.waifu-grid' membagi layar jadi grid. 'auto-fill' berarti dia akan bikin kolom sebanyak mungkin sejauh muat ukuran 280px */
+.waifu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+/* Kotak kaca tempat foto karakter */
+.waifu-card {
+    display: flex;
+    flex-direction: column; /* Mengurutkan foto di atas, info di bawah */
+    overflow: hidden; /* Mengunci foto biar nggak keluar / offside dari kotaknya pas diperbesar */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Durasi hover yang mulus dengan efek bouncy (membal) */
+    height: 100%;
+}
+
+.waifu-card:hover {
+    transform: translateY(-10px) scale(1.02); /* Melayang 10px ke atas */
+    box-shadow: 0 15px 40px rgba(249, 115, 22, 0.3);
+    border-color: var(--accent-color);
+}
+
+/* Bungkus buat gambar karakter (supaya bentuknya rasio 1:1 alias persegi/kotak) */
+.waifu-img-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Rasio persegi, panjang dan lebar sama persis */
+    overflow: hidden;
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* Tag img gambar karakter */
+.waifu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar tak penyok jika ukurannya bukan asli bujur sangkar */
+    transition: transform 0.5s ease;
+}
+
+/* Kalau kursor nyentuh kotak 'waifu-card', maka besarkan gambar 'waifu-img' di dalamnya 10% */
+.waifu-card:hover .waifu-img {
+    transform: scale(1.1);
+}
+
+/* '.waifu-info' untuk letak nama karakter */
+.waifu-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1; /* Memaksa kotak info untuk memanjang memenuhi sisa ruang */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.waifu-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 10px 0;
+}
+
+.waifu-source {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.waifu-link {
+    display: block; /* Mengubah tag <a> dari inline jadi kotak penuh */
+    text-decoration: none;
+    color: inherit; /* Teks tak berubah jadi biru kayak link klasik biasa */
+    height: 100%;
+}
+
+/* 
+=========================================================
+KEYFRAMES ANIMASI
+========================================================= 
+*/
+
+/* '@keyframes' adalah rumus untuk membuat animasi dari awal ('from') ke akhir ('to') */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Awal muat halaman: hilang / tembus pandang */
+        transform: translateY(20px); /* Posisinya turun sejauh 20px ke bawah */
+    }
+    to {
+        opacity: 1; /* Akhir: Tampil sepenuhnya */
+        transform: translateY(0); /* Naik kembali ke posisi aslinya */
+    }
+}
+
+/* 
+=========================================================
+MEDIA QUERIES (DESAIN RESPONSIF UNTUK HANDPHONE)
+========================================================= 
+*/
+
+/* CSS di bawah ini HANYA AKAN AKTIF JIKA lebar layar pengguna berada di bawah 768 pixel (HP/Tablet kecil) */
+@media (max-width: 768px) {
+    /* Navbar tidak lagi ke samping, tapi disusun ke bawah supaya tidak kekecilan pencetannya */
+    .Navbar ul {
+        flex-direction: column; 
+        align-items: center;
+        gap: 10px; /* Jarak atas-bawah diperkecil */
+    }
+    
+    /* Daftar riwayat pendidikan disusun turun baris (tahun pindah ke bawah nama sekolah) */
+    .timeline li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    /* Ukuran teks profil/judul diperkecil sedikit agar tidak kepotong layar HP */
+    .page-title {
+        font-size: 2.2rem;
+    }
+}
